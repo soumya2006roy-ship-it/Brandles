@@ -1,8 +1,22 @@
 # BrandLens
 
-BrandLens is an editorial website and an organisation workspace for the source-based brand governance concept described in [`docs/brandlens-proposal.md`](docs/brandlens-proposal.md). Proposal language is the source of truth. The Hindi checker and platform previews remain simple rule-based prototypes.
+> Keep campaign content aligned with approved brand evidence, catch cross-channel conflicts, and leave final decisions to people.
 
-## Local setup
+BrandLens is a brand governance workspace for checking campaign content against approved sources and across channels. It explains findings with evidence and records human review. The Hindi checker and Instagram/LinkedIn-style previews are simple rule-based prototypes; they are not live translation or platform-rendering services. The product proposal in [`docs/brandlens-proposal.md`](docs/brandlens-proposal.md) is the source of truth.
+
+**Screenshot:** [Brand Health workspace](verification/screenshots/01-brand-health-desktop.png) — verification capture with seeded demo data.
+
+**Live site:** [brandlesv1.netlify.app](https://brandlesv1.netlify.app/)
+
+## Tech stack
+
+- **Web:** Next.js App Router, React, TypeScript, Tailwind CSS
+- **API and worker:** Python, FastAPI, SQLAlchemy, Alembic
+- **Data and jobs:** PostgreSQL with pgvector, Redis
+- **Local services:** Docker Compose; Mailpit for local email. Resend is an optional production email provider.
+- **Validation:** Zod in the web app and Pydantic in the API
+
+## Run locally
 
 Requirements: Git, Node.js 20.9 or newer (npm 10+), Python 3.12 or newer, and Docker Desktop with Docker Compose. Docker Desktop must be started and its engine ready. You need internet access the first time to install packages and download container images. The local development stack stores uploads in a private Docker volume; it does not require an S3 account or an AI provider key. Default ports that must be free are 3000 (web), 8000 (API), 5432 (PostgreSQL), 6379 (Redis), 8025 (Mailpit inbox), and 1025 (local SMTP). Compose publishes development ports on `127.0.0.1` only. Use a configured reverse proxy if another device needs access.
 
