@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { createContext, useContext, useEffect, useSyncExternalStore, useState } from "react";
+import { createContext, useContext, useSyncExternalStore, useState } from "react";
 import { siteConfig } from "@/site.config";
 import { openCookiePreferences } from "@/app/privacy-consent";
 import { track } from "@/app/track";
@@ -44,16 +44,13 @@ export function ThemeToggle() {
     () => document.documentElement.dataset.theme === "dark",
     () => false,
   );
-  useEffect(() => {
-    const saved = localStorage.getItem("brandlens-theme");
-    const enabled = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.dataset.theme = enabled ? "dark" : "light";
-    window.dispatchEvent(new Event("brandlens-theme-change"));
-  }, []);
   function toggle() {
     const next = !dark;
     document.documentElement.dataset.theme = next ? "dark" : "light";
-    localStorage.setItem("brandlens-theme", next ? "dark" : "light");
+    try { localStorage.setItem("brandlens-theme", next ? "dark" : "light"); } catch {}
+    const color = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor && color) themeColor.setAttribute("content", color);
     window.dispatchEvent(new Event("brandlens-theme-change"));
   }
   return <button className="theme-toggle" type="button" onClick={toggle} aria-label={`Switch to ${dark ? "light" : "dark"} mode`} title="Toggle color theme"><span aria-hidden="true">{dark ? "🌙" : "☀️"}</span></button>;

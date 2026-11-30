@@ -5,6 +5,7 @@ import { ToastProvider } from "@/app/ui";
 import { SiteStructuredData } from "@/app/structured-data";
 import { PrivacyConsentProvider } from "@/app/privacy-consent";
 import { LocaleProvider } from "@/app/i18n";
+import { themeInitScript, themeStyles, themeTokens } from "@/app/theme";
 import { siteConfig } from "@/site.config";
 import "./globals.css";
 
@@ -21,9 +22,9 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }], apple: "/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = { colorScheme: "light dark", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f5ef" }, { media: "(prefers-color-scheme: dark)", color: "#171a18" }] };
+export const viewport: Viewport = { colorScheme: "light dark", themeColor: themeTokens.light.bg };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  await headers();
-  return <html lang="en" suppressHydrationWarning className={`${sans.variable} ${display.variable}`}><body><SiteStructuredData/><LocaleProvider><PrivacyConsentProvider><ToastProvider>{children}</ToastProvider></PrivacyConsentProvider></LocaleProvider></body></html>;
+  const nonce = (await headers()).get("x-nonce") ?? "";
+  return <html lang="en" data-theme="light" suppressHydrationWarning className={`${sans.variable} ${display.variable}`}><head><style nonce={nonce}>{themeStyles}</style><script id="brandlens-theme-init" nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }}/></head><body><SiteStructuredData/><LocaleProvider><PrivacyConsentProvider><ToastProvider>{children}</ToastProvider></PrivacyConsentProvider></LocaleProvider></body></html>;
 }

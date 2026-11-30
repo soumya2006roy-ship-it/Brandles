@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { themeTokens } from "./theme";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -7,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "An AI-assisted, source-based campaign review concept.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f5ef",
-    theme_color: "#17231e",
+    background_color: themeTokens.light.bg,
+    theme_color: themeTokens.light.bg,
     icons: [
       { src: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
