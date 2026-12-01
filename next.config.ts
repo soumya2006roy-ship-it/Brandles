@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // Multipart image uploads are limited to 25 MiB by the API; reserve 30 MiB
   // here for the multipart boundary and form fields so the proxy cannot truncate them.
-  experimental: { proxyClientMaxBodySize: "30mb" },
+  experimental: { agentUpgrade: "security", proxyClientMaxBodySize: "30mb" },
   // Keep Next's route inspector button out of the workspace interface.
   devIndicators: false,
   images: { formats: ["image/avif", "image/webp"] },

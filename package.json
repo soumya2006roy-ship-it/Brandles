@@ -20,7 +20,7 @@
     "simulate:health": "node scripts/simulate-health.mjs"
   },
   "dependencies": {
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "redis": "^5.12.1",
