@@ -37,7 +37,7 @@ button, input, textarea, select { font: inherit; }
 .header-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.05em; }
 .brand-icon { display: block; width: 32px; height: 32px; border-radius: 8px; }
-.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--ink); color: var(--paper); font-family: var(--font-display), Georgia, serif; font-size: 25px; line-height: 1; letter-spacing: -.08em; }
+.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid color-mix(in srgb, var(--primary) 78%, var(--line)); border-radius: 8px; background: var(--primary); color: var(--on-primary); font-family: var(--font-display), Georgia, serif; font-size: 25px; line-height: 1; letter-spacing: -.08em; }
 .brand-mark span { color: var(--accent); }
 .desktop-nav { display: flex; align-items: center; gap: clamp(16px, 2.8vw, 34px); margin-left: auto; }
 .desktop-nav a, .footer-links a { color: var(--muted); font-size: 13px; transition: color .15s ease; }
@@ -602,7 +602,7 @@ button:active:not(:disabled), a:active { transform: translateY(1px); }
 .product-frame { min-height: 100vh; background: var(--paper); }
 .product-header { position: sticky; z-index: 30; top: 0; display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; padding: 12px clamp(18px, 3vw, 42px); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(14px); }
 .product-brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; color: var(--ink); }
-.product-brand-mark { display: block; width: 40px; height: 40px; flex: 0 0 auto; border: 1px solid color-mix(in srgb, var(--line) 78%, transparent); border-radius: 10px; background-color: var(--primary); object-fit: contain; }
+.product-brand-mark { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 10px; font-size: 31px; }
 .product-brand-copy { display: grid; gap: 1px; font-size: 16px; font-weight: 750; letter-spacing: -.045em; line-height: 1.15; }
 .product-brand-copy small { color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
 .product-header-actions { display: flex; align-items: center; gap: 13px; }
@@ -683,7 +683,7 @@ button:active:not(:disabled), a:active { transform: translateY(1px); }
 }
 @media (max-width: 560px) {
   .product-header { min-height: 66px; padding: 10px 14px; }
-  .product-brand-mark { width: 34px; height: 34px; }
+  .product-brand-mark { width: 34px; height: 34px; font-size: 27px; }
   .product-header-actions { gap: 7px; }
   .product-user-name { display: none; }
   .product-header .theme-toggle { width: 35px; height: 35px; }

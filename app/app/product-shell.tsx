@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { apiRequest, type User } from "@/app/lib/api-client";
@@ -76,7 +75,7 @@ export function ProductShell({ children }: { children: ReactNode }) {
     <a className="skip-link" href="#workspace-main">{t("nav.skip")}</a>
     <header className="product-header">
       <Link className="product-brand" href="/app">
-        <Image className="product-brand-mark" src="/icon-192.png" width={48} height={48} alt="" priority/>
+        <span className="brand-mark product-brand-mark" aria-hidden="true">B<span>.</span></span>
         <span className="product-brand-copy">BrandLens<small>Workspace</small></span>
       </Link>
       <div className="product-header-actions">

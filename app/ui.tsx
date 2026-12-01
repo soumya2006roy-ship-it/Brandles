@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { createContext, useContext, useSyncExternalStore, useState } from "react";
 import { siteConfig } from "@/site.config";
 import { openCookiePreferences } from "@/app/privacy-consent";
@@ -57,11 +56,11 @@ export function ThemeToggle() {
 }
 
 export function SiteHeader() {
-  return <header className="site-header"><div className="wrap header-inner"><Link href="/" className="brand" aria-label="BrandLens home"><Image className="brand-icon" src="/icon-192.png" width={32} height={32} alt=""/><span>brandlens</span></Link><nav className="desktop-nav" aria-label="Main navigation">{siteConfig.navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}</nav><div className="header-actions"><ThemeToggle /><Link className="text-link" href="/login">Log in</Link><TrackedLink className="header-cta" href="/signup" label="Create your organisation">Create your organisation</TrackedLink></div><details className="mobile-nav"><summary aria-label="Open navigation menu"><span /><span /><span /></summary><nav aria-label="Mobile navigation">{siteConfig.navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}<Link href="/login">Log in</Link><Link href="/signup">Create your organisation</Link><Link href="/join">Join with an invite code</Link><Link href="/contact">Contact us</Link></nav></details></div></header>;
+  return <header className="site-header"><div className="wrap header-inner"><Link href="/" className="brand" aria-label="BrandLens home"><span className="brand-mark" aria-hidden="true">B<span>.</span></span><span>brandlens</span></Link><nav className="desktop-nav" aria-label="Main navigation">{siteConfig.navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}</nav><div className="header-actions"><ThemeToggle /><Link className="text-link" href="/login">Log in</Link><TrackedLink className="header-cta" href="/signup" label="Create your organisation">Create your organisation</TrackedLink></div><details className="mobile-nav"><summary aria-label="Open navigation menu"><span /><span /><span /></summary><nav aria-label="Mobile navigation">{siteConfig.navigation.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}<Link href="/login">Log in</Link><Link href="/signup">Create your organisation</Link><Link href="/join">Join with an invite code</Link><Link href="/contact">Contact us</Link></nav></details></div></header>;
 }
 
 export function SiteFooter() {
-  return <footer className="site-footer"><div className="wrap footer-main"><div><Link href="/" className="brand footer-brand"><Image className="brand-icon" src="/icon-192.png" width={32} height={32} alt=""/><span>brandlens</span></Link><p>{siteConfig.tagline}</p><p className="footer-disclaimer">AI-assisted review. People keep the judgement.</p></div><nav className="footer-links" aria-label="Footer navigation">{siteConfig.footerLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}<button className="footer-cookie-settings" type="button" onClick={openCookiePreferences}>Cookie preferences</button></nav></div><div className="wrap footer-bottom"><span>BrandLens · campaign review concept</span><span>Evidence-backed flags. Human approval.</span></div></footer>;
+  return <footer className="site-footer"><div className="wrap footer-main"><div><Link href="/" className="brand footer-brand"><span className="brand-mark" aria-hidden="true">B<span>.</span></span><span>brandlens</span></Link><p>{siteConfig.tagline}</p><p className="footer-disclaimer">AI-assisted review. People keep the judgement.</p></div><nav className="footer-links" aria-label="Footer navigation">{siteConfig.footerLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}<button className="footer-cookie-settings" type="button" onClick={openCookiePreferences}>Cookie preferences</button></nav></div><div className="wrap footer-bottom"><span>BrandLens · campaign review concept</span><span>Evidence-backed flags. Human approval.</span></div></footer>;
 }
 
 export function Breadcrumbs({ current }: { current: string }) {
